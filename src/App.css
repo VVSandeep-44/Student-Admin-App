@@ -1,38 +1,305 @@
-.App {
-  text-align: center;
+/* ====== Global Reset ====== */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f6f8;
+  margin: 0;
+  padding: 0;
+  color: #333;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+h1, h2, h3 {
+  margin: 0 0 16px;
+  font-weight: 600;
+  color: #222;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+button {
+  font-family: inherit;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* ====== Navbar ====== */
+.navbar {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  background-color: #1890ff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  margin-bottom: 20px;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.navbar h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.nav-links {
+  display: flex;
+  gap: 16px;
+}
+
+.nav-links button {
+  background: transparent;
+  border: none;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.nav-links button:hover {
+  color: #e6f7ff;
+}
+
+.logout-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  background-color: #ff4d4f;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.logout-btn:hover {
+  background-color: #d9363e;
+}
+
+
+/* ====== Auth Pages (Login / Register) ====== */
+.auth-container {
+  width: 350px;
+  margin: 60px auto;
+  padding: 24px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.auth-container h2 {
+  margin-bottom: 20px;
+  color: #1890ff;
+}
+
+.role-selection {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.role-btn {
+  padding: 6px 14px;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: #f5f5f5;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.role-btn.active {
+  background-color: #1890ff;
+  color: white;
+  border-color: #1890ff;
+}
+
+.role-btn:hover {
+  background-color: #e6f7ff;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #d9d9d9;
+  font-size: 14px;
+}
+
+.auth-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  background-color: #1890ff;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.auth-btn:hover {
+  background-color: #096dd9;
+}
+
+/* ====== Dashboard Layouts ====== */
+.dashboard {
+  width: 90%;
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.dashboard-header h1 {
+  color: #1890ff;
+  font-size: 24px;
+}
+
+.logout-btn {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  background-color: #ff4d4f;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.logout-btn:hover {
+  background-color: #d9363e;
+}
+
+/* ====== Announcements Section ====== */
+.announcement-section {
+  margin-bottom: 24px;
+}
+
+.announcement-section h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.announcement-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.announcement-input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #d9d9d9;
+  font-size: 14px;
+}
+
+.announcement-btn {
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: none;
+  background-color: #52c41a;
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.announcement-btn:hover {
+  background-color: #389e0d;
+}
+
+.announcement-list {
+  list-style: none;
+  padding: 0;
+}
+
+.announcement-list li {
+  background: #fafafa;
+  border: 1px solid #e0e0e0;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+/* ====== Forms Section (Admin + Student) ====== */
+.form-section {
+  margin-bottom: 24px;
+}
+
+.form-section h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.form-builder input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #d9d9d9;
+  font-size: 14px;
+}
+
+.add-question-btn,
+.submit-form-btn {
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: none;
+  background-color: #1890ff;
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+  margin-right: 10px;
+  transition: background 0.2s;
+}
+
+.add-question-btn:hover,
+.submit-form-btn:hover {
+  background-color: #096dd9;
+}
+
+/* Student Form View */
+.question-wrapper {
+  background: #fafafa;
+  padding: 14px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.student-form-submit {
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: none;
+  background-color: #52c41a;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.student-form-submit:hover {
+  background-color: #389e0d;
+}
+
+/* ====== Student List (Admin) ====== */
+.student-list {
+  list-style: none;
+  padding: 0;
+}
+
+.student-list li {
+  background: #fafafa;
+  border: 1px solid #e0e0e0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 6px;
 }

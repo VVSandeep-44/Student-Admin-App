@@ -1,13 +1,785 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ---------------- General Dashboard Layout ---------------- */
+.dashboard {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #f9fafb;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-family: Arial, sans-serif;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+.section {
+  margin-bottom: 30px;
+}
+
+h2, h3 {
+  color: #333;
+}
+/* ----- Dashboard Header ----- */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.logout-btn {
+  padding: 6px 14px;
+  border-radius: 5px;
+  background-color: #ff4d4f;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background-color: #d9363e;
+}
+
+/* ----- Students ----- */
+.student-card {
+  background-color: #f5f5f5;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  transition: all 0.2s;
+}
+
+.student-header {
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.toggle-indicator {
+  font-size: 14px;
+  color: #1890ff;
+}
+
+.student-forms {
+  margin-top: 6px;
+  padding-left: 12px;
+  font-size: 14px;
+  color: #595959;
+}
+
+.student-forms ul {
+  margin: 4px 0;
+  padding-left: 16px;
+}
+
+.student-forms p {
+  margin: 4px 0;
+  font-style: italic;
+  color: #8c8c8c;
+}
+
+.student-card:hover {
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* ----- Announcements ----- */
+.announcements-section {
+  background-color: #fafafa;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.announcement-input {
+  width: 100%;
+  min-height: 60px;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border: 1px solid #d9d9d9;
+  resize: vertical;
+  font-size: 14px;
+}
+
+.announcement-btn {
+  padding: 8px 16px;
+  background-color: #1890ff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.announcement-btn:hover {
+  background-color: #096dd9;
+}
+
+.announcement-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.announcement-item {
+  margin-bottom: 8px;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.announcement-item:hover {
+  background-color: #f0f0f0;
+}
+
+.announcement-details {
+  padding-left: 10px;
+  margin-top: 4px;
+  border-left: 2px solid #1890ff;
+}
+
+/* ----- Form Creation ----- */
+.form-creation-section {
+  background-color: #fffbe6;
+  border: 1px solid #ffe58f;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.form-title-input,
+.form-question-input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border: 1px solid #d9d9d9;
+  font-size: 14px;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.add-question-btn,
+.create-form-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.add-question-btn {
+  background-color: #52c41a;
+  color: white;
+}
+
+.add-question-btn:hover {
+  background-color: #389e0d;
+}
+
+.create-form-btn {
+  background-color: #1890ff;
+  color: white;
+}
+
+.create-form-btn:hover {
+  background-color: #096dd9;
+}
+
+/* ----- Forms & Responses ----- */
+.form-card {
+  background-color: #f0f5ff;
+  border: 1px solid #adc6ff;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+}
+
+.form-header {
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+}
+
+.form-details {
+  margin-top: 6px;
+  padding-left: 12px;
+}
+
+.question-wrapper {
+  margin-bottom: 6px;
+}
+
+.responses-section {
+  margin-top: 6px;
+  padding-left: 12px;
+}
+
+.response-card {
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-bottom: 6px;
+}
+
+.response-item {
+  margin-left: 10px;
+  font-size: 14px;
+}
+
+/* ---------------- Logout Button ---------------- */
+.logout-button {
+  float: right;
+  padding: 8px 16px;
+  background-color: #ff4d4f;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  background-color: #d9363e;
+}
+
+/* ---------------- Student Cards ---------------- */
+.student-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.student-card {
+  padding: 10px 15px;
+  background-color: #e6f7ff;
+  border-radius: 5px;
+  border: 1px solid #91d5ff;
+  font-weight: bold;
+}
+
+/* ----------- Announcements ----------- */
+.announcements-section {
+  background-color: #fafafa;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.announcement-input {
+  width: 100%;
+  min-height: 60px;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border: 1px solid #d9d9d9;
+  resize: vertical;
+  font-size: 14px;
+}
+
+.announcement-btn {
+  padding: 8px 16px;
+  background-color: #1890ff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.announcement-btn:hover {
+  background-color: #096dd9;
+}
+
+.announcement-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.announcement-item {
+  background-color: #ffffff;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+
+/* ---------------- Student Forms ---------------- */
+.form-card {
+  background-color: #f0f5ff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  border: 1px solid #adc6ff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-card strong {
+  font-size: 18px;
+  color: #10239e;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.question-wrapper {
+  margin-bottom: 12px;
+  padding: 6px 0;
+  font-weight: 500;
+  color: #1d39c4;
+}
+
+.form-card label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.form-card input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 15px;
+  border: 1px solid #91d5ff;
+  border-radius: 6px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.form-card input[type="text"]:focus {
+  border-color: #40a9ff;
+  box-shadow: 0 0 5px rgba(24, 144, 255, 0.3);
+}
+
+.form-card button {
+  padding: 10px 20px;
+  background-color: #52c41a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.form-card button:hover {
+  background-color: #389e0d;
+}
+
+/* ----------- Form Creation ----------- */
+.form-creation-section {
+  background-color: #fffbe6;
+  border: 1px solid #ffe58f;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.form-title-input,
+.form-question-input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border: 1px solid #d9d9d9;
+  font-size: 14px;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.add-question-btn,
+.create-form-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.add-question-btn {
+  background-color: #52c41a;
+  color: white;
+}
+
+.add-question-btn:hover {
+  background-color: #389e0d;
+}
+
+.create-form-btn {
+  background-color: #1890ff;
+  color: white;
+}
+
+.create-form-btn:hover {
+  background-color: #096dd9;
+}
+
+/* Optional: small shadow for better distinction */
+.announcements-section,
+.form-creation-section {
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+/* ---------------- Role Selection Buttons ---------------- */
+.role-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.role-buttons button {
+  padding: 8px 20px;
+  border: 1px solid #007bff;
+  border-radius: 5px;
+  background-color: white;
+  color: #007bff;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.role-buttons button.active-role {
+  background-color: #007bff;
+  color: white;
+}
+
+/* ---------------- General Buttons Hover ---------------- */
+button {
+  transition: 0.2s;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* ---------------- Auth Page Container ---------------- */
+.auth-container {
+  max-width: 420px;
+  margin: 60px auto;
+  padding: 35px 30px;
+  background-color: #f9fafb;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+}
+
+/* Page Heading */
+.auth-container h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 25px;
+  font-size: 26px;
+}
+
+/* Role Selection Buttons */
+.role-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.role-buttons button {
+  padding: 10px 25px;
+  border: 1px solid #007bff;
+  border-radius: 6px;
+  background-color: white;
+  color: #007bff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.role-buttons button.active-role {
+  background-color: #007bff;
+  color: white;
+}
+
+/* Input Fields */
+.auth-container input[type="text"],
+.auth-container input[type="password"] {
+  width: 100%;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  outline: none;
+  box-sizing: border-box;
+  transition: 0.2s;
+}
+
+.auth-container input[type="text"]:focus,
+.auth-container input[type="password"]:focus {
+  border-color: #1890ff;
+  box-shadow: 0 0 6px rgba(24, 144, 255, 0.3);
+}
+
+/* Submit/Login/Register Button */
+.auth-container button.submit-btn {
+  width: 100%;
+  padding: 15px 0;
+  background-color: #1890ff;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-bottom: 15px;
+}
+
+.auth-container button.submit-btn:hover {
+  background-color: #096dd9;
+}
+
+/* Error / Success Messages */
+.auth-container .message {
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.auth-container .message.error {
+  color: #ff4d4f;
+}
+
+.auth-container .message.success {
+  color: #52c41a;
+}
+
+/* Switch Login/Register Link */
+.auth-container .switch-link {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+  color: #1890ff;
+  cursor: pointer;
+  text-decoration: underline;
+  font-weight: 500;
+}
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.logout-btn {
+  padding: 8px 16px;
+  background-color: #ff4d4f;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.logout-btn:hover {
+  background-color: #d9363e;
+}
+
+.view-students-btn {
+  padding: 6px 14px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  background-color: #1890ff;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.view-students-btn:hover {
+  background-color: #096dd9;
+}
+.student-card {
+  background-color: #f5f5f5;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.student-forms {
+  margin-top: 6px;
+  padding-left: 12px;
+  font-size: 14px;
+  color: #595959;
+}
+
+.student-forms ul {
+  margin: 4px 0;
+  padding-left: 16px;
+}
+
+.student-forms p {
+  margin: 4px 0;
+  font-style: italic;
+  color: #8c8c8c;
+}
+.announcement-item, .form-card {
+  background-color: #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.announcement-header, .form-header {
+  font-weight: 500;
+}
+
+.announcement-details, .form-details {
+  margin-top: 8px;
+  padding-left: 10px;
+  border-left: 2px solid #1890ff;
+}
+
+.announcement-item:hover, .form-card:hover {
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.student-card {
+  background-color: #f5f5f5;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  transition: all 0.2s;
+}
+
+.student-header {
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.toggle-indicator {
+  font-size: 14px;
+  color: #1890ff;
+}
+
+.student-forms {
+  margin-top: 6px;
+  padding-left: 12px;
+  font-size: 14px;
+  color: #595959;
+}
+
+.student-forms ul {
+  margin: 4px 0;
+  padding-left: 16px;
+}
+
+.student-forms p {
+  margin: 4px 0;
+  font-style: italic;
+  color: #8c8c8c;
+}
+
+.student-card:hover {
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+/* ----- Dashboard Header ----- */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.logout-btn {
+  padding: 6px 14px;
+  border-radius: 5px;
+  background-color: #ff4d4f;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background-color: #d9363e;
+}
+
+/* ----- Announcements ----- */
+.announcements-section {
+  background-color: #fafafa;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.announcement-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.announcement-item {
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background-color: #fff;
+}
+
+/* ----- Forms ----- */
+.form-card {
+  background-color: #f0f5ff;
+  border: 1px solid #adc6ff;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+}
+
+.form-header {
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.form-details {
+  margin-top: 6px;
+  padding-left: 12px;
+}
+
+.question-wrapper {
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-question-input {
+  padding: 6px 8px;
+  margin-top: 4px;
+  border-radius: 4px;
+  border: 1px solid #d9d9d9;
+}
+
+.create-form-btn {
+  padding: 6px 14px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 5px;
+  background-color: #1890ff;
+  color: white;
+  cursor: pointer;
+}
+
+.create-form-btn:hover {
+  background-color: #096dd9;
 }
